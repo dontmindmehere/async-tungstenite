@@ -11,6 +11,8 @@
 //!    be used independent of any async runtime.
 //!  * `async-std-runtime`: Enables the `async_std` module, which provides
 //!    integration with the [async-std](https://async.rs) runtime.
+//!  * `smol-runtime`: Enables the `async_std` module as well, but provides
+//!    integration with the [smol](https://crates.io/crates/smol) runtime.
 //!  * `async-native-tls`: Enables the additional functions in the `async_std`
 //!    module to implement TLS via
 //!    [async-native-tls](https://crates.io/crates/async-native-tls).
@@ -84,7 +86,7 @@ use tungstenite::{
     protocol::{Message, Role, WebSocket, WebSocketConfig},
 };
 
-#[cfg(feature = "async-std-runtime")]
+#[cfg(any(feature = "async-std-runtime", feature = "smol-runtime"))]
 pub mod async_std;
 #[cfg(feature = "async-tls")]
 pub mod async_tls;
@@ -742,6 +744,7 @@ impl<S> Shared<S> {
 #[cfg(any(
     feature = "async-tls",
     feature = "async-std-runtime",
+    feature = "smol-runtime",
     feature = "tokio-runtime",
     feature = "gio-runtime"
 ))]
@@ -774,6 +777,7 @@ pub(crate) fn domain(
 
 #[cfg(any(
     feature = "async-std-runtime",
+    feature = "smol-runtime",
     feature = "tokio-runtime",
     feature = "gio-runtime"
 ))]
@@ -800,6 +804,7 @@ mod tests {
     #[cfg(any(
         feature = "async-tls",
         feature = "async-std-runtime",
+        feature = "smol-runtime",
         feature = "tokio-runtime",
         feature = "gio-runtime"
     ))]

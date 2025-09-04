@@ -4,7 +4,10 @@ use tungstenite::handshake::client::{Request, Response};
 use tungstenite::protocol::WebSocketConfig;
 use tungstenite::Error;
 
-use async_std::net::TcpStream;
+#[cfg(feature = "async-std-runtime")]
+type TcpStream = async_std::net::TcpStream;
+#[cfg(feature = "smol-runtime")]
+type TcpStream = async_net::TcpStream;
 
 use super::{domain, port, WebSocketStream};
 
